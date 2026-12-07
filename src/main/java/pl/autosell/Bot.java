@@ -220,13 +220,13 @@ public final class Bot {
         if (!p.getOffHandStack().contains(DataComponentTypes.FOOD)) {
             int s = -1;
             for (int i = 0; i < 9; i++) if (p.getInventory().getStack(i).contains(DataComponentTypes.FOOD)) s = i;
-            if (s < 0) return false;
+                     if (s < 0) return false;
             pause();
             int prev = p.getInventory().selectedSlot;
             p.getInventory().selectedSlot = s;
             p.networkHandler.sendPacket(new UpdateSelectedSlotC2SPacket(s));
             p.networkHandler.sendPacket(new PlayerActionC2SPacket(
-PlayerActionC2SPacket.Action.SWAP_ITEM_WITH_OFFHAND
+                    PlayerActionC2SPacket.Action.SWAP_ITEM_WITH_OFFHAND, BlockPos.ORIGIN, Direction.DOWN));
             p.getInventory().selectedSlot = prev;
             p.networkHandler.sendPacket(new UpdateSelectedSlotC2SPacket(prev));
             return true;
