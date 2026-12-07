@@ -226,7 +226,7 @@ public final class Bot {
             p.getInventory().selectedSlot = s;
             p.networkHandler.sendPacket(new UpdateSelectedSlotC2SPacket(s));
             p.networkHandler.sendPacket(new PlayerActionC2SPacket(
-                PlayerActionC2SPacket.Action.SWAP_ITEMS_WITH_OFFHAND, BlockPos.ORIGIN, Direction.DOWN));
+                PlayerActionC2SPacket.Action.SWAP_ITEMS_WITH_OFFHAND
             p.getInventory().selectedSlot = prev;
             p.networkHandler.sendPacket(new UpdateSelectedSlotC2SPacket(prev));
             return true;
